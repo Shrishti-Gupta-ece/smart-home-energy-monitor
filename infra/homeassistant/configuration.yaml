@@ -1,0 +1,40 @@
+# Add the MQTT integration in the UI first (Settings > Devices & services > MQTT, broker: localhost:1883)
+default_config:
+
+homeassistant:
+  name: Home
+  unit_system: metric
+  time_zone: Asia/Kolkata
+  currency: INR
+
+automation: !include automations.yaml
+
+mqtt:
+  sensor:
+    - name: "Circuit 1 Power (VA)"
+      unique_id: c1_va
+      state_topic: "home/energy/node1/c1"
+      unit_of_measurement: "VA"
+      device_class: apparent_power
+      state_class: measurement
+      value_template: "{{ value_json.apparent_va | float(0) }}"
+    - name: "Circuit 1 Current"
+      unique_id: c1_a
+      state_topic: "home/energy/node1/c1"
+      unit_of_measurement: "A"
+      device_class: current
+      state_class: measurement
+      value_template: "{{ value_json.Irms | float(0) }}"
+    - name: "Circuit 1 Energy"
+      unique_id: c1_wh
+      state_topic: "home/energy/node1/c1"
+      unit_of_measurement: "Wh"
+      device_class: energy
+      state_class: total_increasing
+      value_template: "{{ value_json.wh_total | float(0) }}"
+  binary_sensor:
+    - name: "Energy node online"
+      state_topic: "home/status/node1"
+      payload_on: "online"
+      payload_off: "offline"
+      device_class: connectivity

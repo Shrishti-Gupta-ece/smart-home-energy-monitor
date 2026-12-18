@@ -1,0 +1,45 @@
+- alias: "High standby power overnight"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.circuit_1_power_va
+      above: 120
+      for: "00:30:00"
+  condition:
+    - condition: time
+      after: "00:00:00"
+      before: "05:00:00"
+  action:
+    - service: persistent_notification.create      # swap for notify.mobile_app_<your_phone>
+      data: { title: "Standby load", message: "Circuit 1 above 120 VA for 30 min. Check chargers/set-top boxes." }
+
+- alias: "Appliance cycle finished (circuit 1)"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.circuit_1_power_va
+      below: 5
+      for: "00:03:00"
+  condition:
+    - condition: template      # only if it was running before: last changed >3 min ago handled by 'for'
+      value_template: "{{ trigger.from_state is not none and trigger.from_state.state not in ['unknown','unavailable'] }}"
+  action:
+    - service: persistent_notification.create
+      data: { title: "Cycle complete", message: "Circuit 1 has been idle for 3 minutes." }
+
+- alias: "Energy node offline"
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.energy_node_online
+      to: "off"
+      for: "00:02:00"
+  action:
+    - service: persistent_notification.create
+      data: { title: "Energy node offline", message: "No heartbeat from node1." }
+
+- alias: "Peak load limit"
+  trigger:
+    - platform: numeric_state
+      entity_id: sensor.circuit_1_power_va
+      above: 3000
+  action:
+    - service: persistent_notification.create
+      data: { title: "Peak load", message: "Circuit 1 exceeded 3000 VA." }

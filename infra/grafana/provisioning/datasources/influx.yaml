@@ -1,0 +1,9 @@
+apiVersion: 1
+datasources:
+  - name: InfluxDB
+    uid: influx-energy
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    jsonData: { version: Flux, organization: home, defaultBucket: energy }
+    secureJsonData: { token: "${INFLUX_TOKEN}" }

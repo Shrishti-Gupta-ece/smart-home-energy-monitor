@@ -1,0 +1,5 @@
+infra/.env
+firmware/include/secrets.h
+firmware/.pio/
+.venv/
+__pycache__/

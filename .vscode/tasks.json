@@ -1,0 +1,10 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Stack: up",   "type": "shell", "command": "docker compose up -d", "options": {"cwd": "${workspaceFolder}/infra"} },
+    { "label": "Stack: down", "type": "shell", "command": "docker compose down",  "options": {"cwd": "${workspaceFolder}/infra"} },
+    { "label": "Stack: logs", "type": "shell", "command": "docker compose logs -f --tail=100", "options": {"cwd": "${workspaceFolder}/infra"} },
+    { "label": "Simulator: run", "type": "shell", "command": "python tools/simulator.py", "options": {"cwd": "${workspaceFolder}"} },
+    { "label": "Watch MQTT", "type": "shell", "command": "docker exec -it mosquitto mosquitto_sub -v -t 'home/#'" }
+  ]
+}
